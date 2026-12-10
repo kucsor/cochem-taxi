@@ -611,9 +611,17 @@ export function FareCalculator({ airportSlug, dict, lang = "de", showDetailsLink
                 <div aria-live="polite" role="status" className="min-h-[171px] md:min-h-[210px]">
                   <PriceResult lang={lang} state={state} pending={pending} dict={dict} />
                   {state.price != null && !pending && (
-                    <Button asChild size="lg" className="mt-4 w-full">
-                      <a href="tel:+4926718080" >
-                        {dict.callButton ?? (lang === 'de' ? 'Taxi anrufen' : 'Call a taxi')} · 02671 8080
+                    <Button asChild variant="outline" size="lg" className="mt-4 w-full border-white/20 glass-card hover:bg-white/10">
+                      <a
+                        href="https://www.google.com/maps/search/Taxi+Cochem"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {lang === 'de'
+                          ? 'Lokale Taxiunternehmen auf Google Maps suchen (externer Link)'
+                          : lang === 'nl'
+                            ? 'Lokale taxibedrijven op Google Maps zoeken (externe link)'
+                            : 'Find local taxi companies on Google Maps (external link)'}
                       </a>
                     </Button>
                   )}

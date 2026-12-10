@@ -20,7 +20,7 @@ export default async function LegalPage({
       <h1 className="text-4xl font-bold font-headline mb-8 text-foreground">{legalDict.title}</h1>
       
       <div className="space-y-8 text-muted-foreground">
-        <section className="space-y-4">
+        <section id="impressum" className="space-y-4 scroll-mt-24">
           <h2 className="text-3xl font-bold font-headline text-foreground">{legalDict.impressumTitle}</h2>
           
           <div>
@@ -57,7 +57,7 @@ export default async function LegalPage({
           </div>
         </section>
 
-        <section className="space-y-4">
+        <section id="datenschutz" className="space-y-4 scroll-mt-24">
           <h2 className="text-3xl font-bold font-headline text-foreground">{legalDict.datenschutzTitle}</h2>
           <div><h3 className="text-2xl font-bold mb-2">{legalDict.ownAnalyticsTitle}</h3><p>{legalDict.ownAnalyticsContent}</p></div>
           <div>

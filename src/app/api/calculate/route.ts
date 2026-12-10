@@ -42,11 +42,11 @@ const empty = {
   hasAnfahrt: false,
   anfahrtFee: null,
 };
-function failure(code: string, status = 422) {
-  return NextResponse.json({ ...empty, message: code, code }, { status });
+function failure(code: string, status = 422, headers?: HeadersInit) {
+  return NextResponse.json({ ...empty, message: code, code }, { status, headers });
 }
 async function mapbox(url: string) {
-  const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
+  const token = process.env.MAPBOX_SERVER_TOKEN || process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
   if (!token) throw new Error("Map unavailable");
   const response = await fetch(
     `${url}${url.includes("?") ? "&" : "?"}access_token=${encodeURIComponent(token)}`,
@@ -78,22 +78,24 @@ export async function POST(request: NextRequest) {
     if (Number(request.headers.get("content-length") || 0) > 6000)
       return failure("validation", 413);
     if (!(await allowRequest(request, "calculator", 20)))
-      return failure("rate_limited", 429);
+      return failure("rate_limited", 429, { "Retry-After": "60" });
     const raw = await request.text();
     if (raw.length > 6000) return failure("validation", 413);
-    const parsed = schema.safeParse(JSON.parse(raw));
+    let jsonBody: unknown;
+    try {
+      jsonBody = JSON.parse(raw);
+    } catch {
+      return failure("validation", 400);
+    }
+    const parsed = schema.safeParse(jsonBody);
     if (!parsed.success) return failure("validation", 400);
     const p = parsed.data;
-    const start =
-      p.startLat !== undefined && p.startLon !== undefined
-        ? { lat: p.startLat, lon: p.startLon }
-        : await geocode(p.startAddress);
+    // Always resolve addresses server-side so client coordinates cannot spoof pricing/zone checks (T-02).
+    const start = await geocode(p.startAddress);
     const airport = airports.find((a) => a.slug === p.airportSlug);
     const end = airport
       ? { lat: airport.lat, lon: airport.lon }
-      : p.endLat !== undefined && p.endLon !== undefined
-        ? { lat: p.endLat, lon: p.endLon }
-        : await geocode(p.endAddress);
+      : await geocode(p.endAddress);
     if (!start || !end)
       return failure(
         !start && !end

@@ -12,10 +12,16 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.text();
     if (body.length > 2048) return new NextResponse(null, { status: 413 });
-    const parsed = eventSchema.safeParse(JSON.parse(body));
+    let jsonBody: unknown;
+    try {
+      jsonBody = JSON.parse(body);
+    } catch {
+      return new NextResponse(null, { status: 400 });
+    }
+    const parsed = eventSchema.safeParse(jsonBody);
     if (!parsed.success) return new NextResponse(null, { status: 400 });
-    if (!(await allowRequest(request, "events", 120)))
-      return new NextResponse(null, { status: 429 });
+    if (!(await allowRequest(request, "events", 45)))
+      return new NextResponse(null, { status: 429, headers: { "Retry-After": "60" } });
     const countryHeader = process.env.VERCEL === "1" ? request.headers.get("x-vercel-ip-country") : null;
     // Vercel supplies connection geography. Never accept a client body country or store IPs.
     const country = countryHeader && /^[A-Z]{2}$/.test(countryHeader) && countryHeader !== "XX" ? countryHeader : null;

@@ -28,13 +28,13 @@ export default async function AirportPage({params}: Props) {
   const page = dict.airportPage;
   const title = `Taxi Cochem → ${item.name} (${item.code})`;
   const url = absoluteUrl(`/${lang}/flughafen/${item.slug}`);
-  const schemas = [taxiRouteSchema({name:title, description:item[lang], url, destination:item.name, telephone:'+4926718080'}), breadcrumbSchema([{name:'Cochem Taxi',url:absoluteUrl(`/${lang}`)},{name:title,url}])];
+  const schemas = [taxiRouteSchema({name:title, description:item[lang], url, destination:item.name}), breadcrumbSchema([{name:'Cochem Taxi Preisrechner',url:absoluteUrl(`/${lang}`)},{name:title,url}])];
   return <div className="w-full max-w-5xl mx-auto space-y-10 py-8">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schemas)}} />
     <section className="text-center space-y-5">
       <h1 className="text-3xl md:text-5xl font-bold text-gradient-gold">{title}</h1>
       <p className="text-muted-foreground max-w-3xl mx-auto">{item[lang]}</p>
-      <a className="inline-flex rounded-full bg-primary text-primary-foreground px-8 py-4 font-bold" href="tel:+4926718080">{page.callButton} · 02671 8080</a>
+      <a className="inline-flex rounded-full bg-primary text-primary-foreground px-8 py-4 font-bold" href="#rechner">{dict.hero.calculateButton}</a>
     </section>
     <FareCalculator key={item.slug} airportSlug={item.slug} dict={dict.fareCalculator} lang={lang} initialStartAddress="Cochem" initialDestinationAddress={item.address} />
     <section className="glass-card p-6 rounded-2xl space-y-4">

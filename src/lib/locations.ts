@@ -656,7 +656,7 @@ const sourceLocations: SourceLocation[] = [
 export const locations: LocationData[] = sourceLocations.map(location => {
   const nl = dutchLocations[location.slug];
   if (!nl) throw new Error(`Missing Dutch location: ${location.slug}`);
-  return { ...location, intro: {...location.intro, nl: nl.intro}, highlights: {...location.highlights, nl: nl.highlights}, faq: {...location.faq, nl: [{question: `Hoe vraag ik een taxi in ${location.name} aan?`, answer: `Bel 02671 8080 en geef uw exacte adres in ${location.name}, bestemming, tijd en aantal passagiers door. Vraag vooraf naar beschikbaarheid. De prijscalculator bevestigt geen rit.`}]} };
+  return { ...location, intro: {...location.intro, nl: nl.intro}, highlights: {...location.highlights, nl: nl.highlights}, faq: {...location.faq, nl: [{question: `Hoe vraag ik een taxi in ${location.name} aan?`, answer: `Neem rechtstreeks contact op met een lokaal erkend taxibedrijf in de regio ${location.name} en geef uw vertrekadres, bestemming, tijd en aantal passagiers door. Deze website is een onafhankelijke prijscalculator en accepteert geen boekingen.`}]} };
 });
 
 export function getLocation(slug: string): LocationData | undefined {

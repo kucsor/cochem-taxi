@@ -97,7 +97,7 @@ export function Map({ geometry, hasAnfahrt = false }: MapProps) {
     return () => clearTimeout(timer);
   }, [geometry]);
 
-  if(failed || !mapboxgl.supported()) return <div role="status" className="p-6 text-center text-sm">Karte nicht verfügbar / Map unavailable / Kaart niet beschikbaar. <a className="underline" href="tel:+4926718080">02671 8080</a></div>;
+  if(failed || !mapboxgl.supported()) return <div role="status" className="p-6 text-center text-sm">Karte nicht verfügbar / Map unavailable / Kaart niet beschikbaar.</div>;
   return (
     <MapGL
       onError={()=>setFailed(true)}

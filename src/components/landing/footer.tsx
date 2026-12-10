@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Phone, Clock, MapPin, ExternalLink, Heart, Compass, Cookie } from "lucide-react";
+import { Calculator, Info, MapPin, ExternalLink, Heart, Compass, Cookie } from "lucide-react";
 import { trackEvent } from "@/lib/tracking";
 import { Reveal } from "@/components/ui/reveal";
 import { useConsent } from "@/components/consent-provider";
@@ -15,6 +15,8 @@ type Dictionary = {
   openingHoursContent: string;
   copyright: string;
   legalLink: string;
+  impressumLink?: string;
+  datenschutzLink?: string;
   tagline: string;
   quickContact: string;
   callTaxi: string;
@@ -49,10 +51,10 @@ export function Footer({ dict, lang }: { dict: Dictionary; lang: string }) {
             </p>
           </div>
 
-          {/* Opening Hours */}
+          {/* Independent Portal Notice */}
           <div className="space-y-4">
             <div className="flex items-center gap-2 mb-4">
-              <Clock className="w-5 h-5 text-primary" />
+              <Info className="w-5 h-5 text-primary" />
               <h3 className="font-semibold text-white">{dict.openingHoursTitle}</h3>
             </div>
             <div className="glass-card p-4 rounded-xl">
@@ -62,21 +64,21 @@ export function Footer({ dict, lang }: { dict: Dictionary; lang: string }) {
             </div>
           </div>
 
-          {/* Quick Contact */}
+          {/* Calculator Shortcut */}
           <div className="space-y-4">
-            <h3 className="font-semibold text-white">{dict.quickContact || "Quick Contact"}</h3>
-            <a
-              href="tel:+4926718080"
+            <h3 className="font-semibold text-white">{dict.quickContact}</h3>
+            <Link
+              href={`/${lang}/rechner`}
               className="flex items-center gap-3 p-4 rounded-xl glass-card hover:bg-primary/10 transition-colors group hover:scale-105 active:scale-95 duration-200"
             >
               <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                <Phone className="w-5 h-5 text-primary" />
+                <Calculator className="w-5 h-5 text-primary" />
               </div>
               <div>
                 <div className="text-sm text-muted-foreground">{dict.callTaxi}</div>
-                <div className="text-sm font-semibold text-white">+49 2671 8080</div>
+                <div className="text-sm font-semibold text-white">{dict.pricesLink}</div>
               </div>
-            </a>
+            </Link>
             <p className="text-sm text-muted-foreground">{dict.phoneOnly}</p>
           </div>
 
@@ -131,12 +133,21 @@ export function Footer({ dict, lang }: { dict: Dictionary; lang: string }) {
 
           <div className="flex items-center gap-2">
             <a
-              href={`/${lang}/legal`}
+              href={`/${lang}/legal#impressum`}
               data-analytics-manual
               onClick={() => trackEvent('view_legal', {source: 'footer', target: 'legal-notice'})}
               className="flex items-center gap-1 text-sm text-muted-foreground hover:text-white transition-colors p-3 min-h-[44px]"
             >
-              {dict.legalLink}
+              {dict.impressumLink || "Impressum"}
+              <ExternalLink className="w-3 h-3" />
+            </a>
+            <a
+              href={`/${lang}/legal#datenschutz`}
+              data-analytics-manual
+              onClick={() => trackEvent('view_legal', {source: 'footer', target: 'legal-notice'})}
+              className="flex items-center gap-1 text-sm text-muted-foreground hover:text-white transition-colors p-3 min-h-[44px]"
+            >
+              {dict.datenschutzLink || "Datenschutz"}
               <ExternalLink className="w-3 h-3" />
             </a>
             {/* Lets a visitor change their mind - the banner only appears while

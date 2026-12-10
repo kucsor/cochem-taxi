@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/tracking";
 import { scrollBehavior } from "@/lib/motion";
-import { Phone, ArrowDown, Sparkles } from "lucide-react";
+import { Calculator, ArrowDown, Sparkles } from "lucide-react";
 
 type Dictionary = {
     title: string;
@@ -70,36 +70,14 @@ export function Hero({ dict }: { dict: Dictionary }) {
           className="flex flex-col gap-3 md:flex-row md:gap-4 justify-center items-center px-4"
         >
           <Button
-            asChild
             size="lg"
             className="group relative overflow-hidden bg-primary text-primary-foreground hover:bg-primary/90 glow-gold-subtle transition-all duration-300 h-14 md:h-16 px-8 md:px-10 rounded-full text-base md:text-lg font-semibold w-full md:w-auto hover:scale-[1.02] active:scale-[0.98]"
-          >
-            <a
-              href="tel:+4926718080" data-source="hero"
-
-              className="flex items-center justify-center gap-3"
-            >
-              <div
-                className="animate-wiggle-subtle"
-              >
-                <Phone className="w-5 h-5" />
-              </div>
-              <span>{dict.callButton}</span>
-              <span className="text-sm font-normal opacity-80 border-l border-primary-foreground/30 pl-3 hidden sm:inline">
-                {dict.phoneNumber}
-              </span>
-            </a>
-          </Button>
-
-          <Button
-            variant="outline"
-            size="lg"
-            className="group glass-card hover:bg-white/10 transition-all duration-300 h-14 md:h-16 px-6 md:px-8 rounded-full text-base md:text-lg border-white/20 w-full md:w-auto"
             onClick={() => {
               document.getElementById('rechner')?.scrollIntoView({ behavior: scrollBehavior() });
               trackEvent('click_calculator', {source: 'hero', target: '#rechner'});
             }}
           >
+            <Calculator className="w-5 h-5 mr-2" />
             <span>{dict.calculateButton}</span>
             <ArrowDown className="w-4 h-4 ml-2 group-hover:translate-y-1 transition-transform" />
           </Button>

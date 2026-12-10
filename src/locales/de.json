@@ -4,20 +4,20 @@
     "description": "Ihr Taxi für Cochem & Mosel (Ernst, Poltersdorf). Airport Transfer & Burg Eltz. Kennen Sie den Preis vorher? 🚖 Jetzt Fahrpreis berechnen!"
   },
   "hero": {
-    "title": "Brauchen Sie ein Taxi in Cochem?",
-    "subtitle": "Immer zuverlässig & für Sie da.",
-    "callButton": "JETZT ANRUFEN",
-    "phoneNumber": "02671 8080",
-    "badge": "24/7 Verfügbar in Cochem",
-    "mainTitle": "Brauchen Sie ein",
-    "mainTitleAccent": "Taxi in Cochem?",
-    "features": "Schnell • Zuverlässig • Preiswert",
+    "title": "Taxi-Preis in Cochem berechnen",
+    "subtitle": "Unabhängiger Fahrpreisrechner auf Basis der offiziellen Taxitarifordnung im Landkreis Cochem-Zell.",
+    "callButton": "Preis berechnen",
+    "phoneNumber": "",
+    "badge": "Unabhängiger Taxi-Preisrechner · Cochem & Mosel",
+    "mainTitle": "Taxi-Preis für",
+    "mainTitleAccent": "Cochem & Mosel",
+    "features": "Unverbindliche Orientierung • Tag- & Nachttarif • Flughafen-Check",
     "trustIndicators": {
-      "available": "Verfügbarkeit telefonisch erfragen",
-      "drivers": "Ortskundige Fahrer",
-      "prices": "Transparente Tarife"
+      "available": "Offizielle Tarifbasis Cochem-Zell",
+      "drivers": "Unabhängiges Infoportal",
+      "prices": "Kostenloser Orientierungsrechner"
     },
-    "calculateButton": "Preis berechnen"
+    "calculateButton": "Fahrpreis jetzt berechnen"
   },
   "fareCalculator": {
     "title": "Fahrpreis berechnen",
@@ -117,19 +117,21 @@
     "content": "<p>Suchen Sie ein Taxi außerhalb von Cochem? Kein Problem! Wir sind Ihr zuverlässiger Partner für die gesamte Region. Unser Taxi-Service holt Sie schnell und pünktlich in den Nachbarorten ab, darunter <strong>Ediger-Eller</strong>, <strong>Ellenz-Poltersdorf</strong>, <strong>Klotten</strong>, <strong>Ernst</strong>, <strong>Valwig</strong> und <strong>Bruttig-Fankel</strong>.</p><p>Egal ob Sie zum Bahnhof Cochem müssen, einen Ausflug zur Burg Eltz planen oder einen Transfer zum Flughafen Hahn/Frankfurt benötigen – nutzen Sie unseren <strong>Online-Preisrechner</strong>, um Ihren Fahrpreis vorab zu prüfen. Transparenz und faire Preise sind für uns selbstverständlich, egal wo an der Mosel wir Sie abholen.</p>"
   },
   "footer": {
-    "companyName": "Cochem Taxi",
-    "openingHoursTitle": "Öffnungszeiten",
-    "openingHoursContent": "24 Stunden / 7 Tage\nAuch an Sonn- und Feiertagen",
-    "copyright": "© {year} Cochem Taxi. Alle Rechte vorbehalten.",
-    "tagline": "Ihr zuverlässiger Partner für Fahrten in, um und ab Cochem. Egal welches Ziel, wir sind für Sie da.",
+    "companyName": "Cochem Taxi Preisrechner",
+    "openingHoursTitle": "Unabhängiges Infoportal",
+    "openingHoursContent": "Kostenloser, unverbindlicher Orientierungsrechner.\nKein Taxiunternehmen und keine Fahrtenvermittlung.",
+    "copyright": "© {year} cochem-taxi.de. Alle Rechte vorbehalten.",
+    "tagline": "Unabhängiges Informationsportal und unverbindlicher Fahrpreisrechner für Taxistrecken rund um Cochem und die Mosel.",
     "legalLink": "Impressum & Datenschutz",
-    "quickContact": "Taxi bestellen",
+    "quickContact": "Preisrechner",
     "exploreTitle": "Transfer & Ausflüge",
     "pricesLink": "Taxi Preise & Tarif",
     "cookieSettings": "Datenschutzeinstellungen",
-    "callTaxi": "Taxizentrale anrufen",
-    "phoneOnly": "Taxibestellungen ausschließlich telefonisch. Keine Buchungen per E-Mail.",
-    "rights": "Alle Rechte vorbehalten"
+    "callTaxi": "Strecke & Tarif prüfen",
+    "phoneOnly": "Diese Website nimmt keine Taxibestellungen oder Buchungen entgegen.",
+    "rights": "Alle Rechte vorbehalten",
+    "impressumLink": "Impressum",
+    "datenschutzLink": "Datenschutz"
   },
   "legalPage": {
     "title": "Impressum & Datenschutz",
@@ -137,12 +139,12 @@
     "angabenTitle": "Angaben gemäß § 5 DDG",
     "betreiber": "<strong>Betreiber der Website:</strong><br>Alexandru Kucsor<br>Bergstrasse 18<br>56812 Cochem<br>Deutschland",
     "kontaktTitle": "Kontakt zum Website-Betreiber",
-    "kontaktContent": "Diese Kontaktdaten sind ausschließlich für Anliegen zur Website und zum Datenschutz bestimmt. Taxibestellungen werden hier nicht angenommen. Für Fahrten rufen Sie bitte die Taxizentrale unter +49 2671 8080 an.<br><br>Telefon: +49 0151 29616693<br>E-Mail: Alexandru.Kucsor@gmail.com",
-    "verantwortlichTitle": "Redaktionell verantwortlich",
+    "kontaktContent": "Diese Kontaktdaten sind ausschließlich für Anliegen zur Website und zum Datenschutz bestimmt. Über diese Website werden keine Taxibestellungen oder Fahrten vermittelt.<br><br>Telefon: +49 151 29616693<br>E-Mail: Alexandru.Kucsor@gmail.com",
+    "verantwortlichTitle": "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
     "verantwortlichContent": "Alexandru Kucsor<br>Bergstrasse 18<br>56812 Cochem<br>Deutschland",
     "disclaimerTitle": "Haftungsausschluss (Disclaimer)",
     "unabhaengigkeitTitle": "1. Wichtiger Hinweis zur Unabhängigkeit",
-    "unabhaengigkeitContent": "Diese Website (cochem-taxi.de) ist ein <strong>unabhängiges Informationsportal</strong> für Taxidienstleistungen in Cochem. Wir sind <strong>nicht</strong> die offizielle Website der Firma \"Taxco AG\" oder eines anderen Taxiunternehmens. Alle über diese Seite getätigten Anrufe werden direkt an die offizielle Taxizentrale (Tel: 02671 8080) weitergeleitet. Wir handeln als privater Vermittler ohne Aufpreis für den Nutzer.",
+    "unabhaengigkeitContent": "Diese Website (cochem-taxi.de) ist ein <strong>unabhängiges, kostenloses Informationsportal mit unverbindlichem Fahrpreisrechner</strong> für die Region Cochem-Zell. Wir sind <strong>kein Taxiunternehmen</strong>, stehen in keiner Verbindung zu einem bestimmten Taxi- oder Mietwagenbetrieb und nehmen weder Buchungen noch Beförderungsaufträge entgegen.",
     "tarifrechnerTitle": "2. Haftung für den Tarifrechner",
     "tarifrechnerContent": "Der auf dieser Website integrierte Fahrpreisrechner dient ausschließlich der groben Orientierung. Die berechneten Preise sind <strong>unverbindliche Schätzungen</strong> (ca. Preise) basierend auf Durchschnittswerten. <strong>Rechtlich bindend ist ausschließlich der Fahrpreis, der vom geeichten Taxameter im Fahrzeug angezeigt wird.</strong> Wir übernehmen keine Gewähr für die Richtigkeit der berechneten Distanzen oder Preise.",
     "inhalteTitle": "3. Haftung für Inhalte",

@@ -4,20 +4,20 @@
     "description": "Taxi in Cochem en de Moezelregio. Bereken een richtprijs en bel om een taxi te bestellen. Vervoer vanuit Cochem naar de luchthaven en Burg Eltz."
   },
   "hero": {
-    "title": "Een taxi nodig in Cochem?",
-    "subtitle": "Betrouwbaar en altijd voor u beschikbaar.",
-    "callButton": "BEL NU",
-    "phoneNumber": "02671 8080",
-    "badge": "24/7 bereikbaar in Cochem",
-    "mainTitle": "Een",
-    "mainTitleAccent": "taxi nodig in Cochem?",
-    "features": "Snel • Betrouwbaar • Betaalbaar",
+    "title": "Taxiprijs in Cochem berekenen",
+    "subtitle": "Onafhankelijke richtprijscalculator op basis van het officiële taxitarief in Landkreis Cochem-Zell.",
+    "callButton": "Prijs berekenen",
+    "phoneNumber": "",
+    "badge": "Onafhankelijke Taxicalculator · Cochem & Moezel",
+    "mainTitle": "Taxiprijs voor",
+    "mainTitleAccent": "Cochem & Moezel",
+    "features": "Vrijblijvende richtprijs • Dag- & nachttarief • Luchthavenroutes",
     "trustIndicators": {
-      "available": "Bel voor beschikbaarheid",
-      "drivers": "Lokale chauffeurs",
-      "prices": "Transparante tarieven"
+      "available": "Officiële tariefbasis Cochem-Zell",
+      "drivers": "Onafhankelijk infoportaal",
+      "prices": "Gratis routecalculator"
     },
-    "calculateButton": "Prijs berekenen"
+    "calculateButton": "Bereken richtprijs"
   },
   "fareCalculator": {
     "title": "Taxiprijs berekenen",
@@ -117,19 +117,21 @@
     "content": "<p>Ook buiten Cochem kunt u telefonisch een taxi aanvragen. Wij rijden in onder meer <strong>Ediger-Eller</strong>, <strong>Ellenz-Poltersdorf</strong>, <strong>Klotten</strong>, <strong>Ernst</strong>, <strong>Valwig</strong> en <strong>Bruttig-Fankel</strong>.</p><p>Voor een rit naar station Cochem, Burg Eltz of vanuit Cochem naar de luchthaven gebruikt u onze <strong>prijscalculator</strong>. De uitkomst is een vrijblijvende schatting. Bevestig beschikbaarheid en vertrek telefonisch.</p>"
   },
   "footer": {
-    "companyName": "Cochem Taxi",
-    "openingHoursTitle": "Openingstijden",
-    "openingHoursContent": "24 uur / 7 dagen\nOok op zon- en feestdagen",
-    "copyright": "© {year} Cochem Taxi. Alle rechten voorbehouden.",
-    "tagline": "Betrouwbaar vervoer in, rond en vanuit Cochem. Bel om een rit aan te vragen.",
-    "legalLink": "Colofon en privacy",
-    "quickContact": "Taxi bestellen",
+    "companyName": "Cochem Taxi Calculator",
+    "openingHoursTitle": "Onafhankelijk infoportaal",
+    "openingHoursContent": "Gratis, vrijblijvende richtprijscalculator.\nGeen taxibedrijf en geen ritbemiddeling.",
+    "copyright": "© {year} cochem-taxi.de. Alle rechten voorbehouden.",
+    "tagline": "Onafhankelijk informatieportaal en vrijblijvende taxiprijscalculator voor Cochem en de Moezelregio.",
+    "legalLink": "Colofon & Privacy",
+    "quickContact": "Prijscalculator",
     "exploreTitle": "Transfers en bezienswaardigheden",
     "pricesLink": "Taxiprijzen en tarieven",
     "cookieSettings": "Privacy-instellingen",
-    "callTaxi": "Bel de taxicentrale",
-    "phoneOnly": "Taxi uitsluitend telefonisch bestellen. Geen boekingen per e-mail.",
-    "rights": "Alle rechten voorbehouden"
+    "callTaxi": "Route & tarief bekijken",
+    "phoneOnly": "Deze website accepteert geen taxiboekingen of ritaanvragen.",
+    "rights": "Alle rechten voorbehouden",
+    "impressumLink": "Colofon",
+    "datenschutzLink": "Privacy"
   },
   "legalPage": {
     "title": "Colofon en privacybeleid",
@@ -137,12 +139,12 @@
     "angabenTitle": "Informatie volgens § 5 DDG",
     "betreiber": "<strong>Beheerder van de website:</strong><br>Alexandru Kucsor<br>Bergstrasse 18<br>56812 Cochem<br>Duitsland",
     "kontaktTitle": "Contact met de websitebeheerder",
-    "kontaktContent": "Deze contactgegevens zijn uitsluitend voor vragen over de website en privacy. Taxiboekingen worden hier niet aangenomen. Bel voor een rit de taxicentrale op +49 2671 8080.<br><br>Telefoon: +49 0151 29616693<br>E-mail: Alexandru.Kucsor@gmail.com",
-    "verantwortlichTitle": "Verantwoordelijk voor de redactie",
+    "kontaktContent": "Deze contactgegevens zijn uitsluitend voor vragen over de website en privacy. Via deze website worden geen taxiritten geboekt of bemiddeld.<br><br>Telefoon: +49 151 29616693<br>E-mail: Alexandru.Kucsor@gmail.com",
+    "verantwortlichTitle": "Verantwoordelijk voor de inhoud volgens § 18 lid 2 MStV",
     "verantwortlichContent": "Alexandru Kucsor<br>Bergstrasse 18<br>56812 Cochem<br>Duitsland",
     "disclaimerTitle": "Aansprakelijkheid",
     "unabhaengigkeitTitle": "1. Onafhankelijkheid van deze website",
-    "unabhaengigkeitContent": "Deze website (cochem-taxi.de) is een <strong>onafhankelijk informatieportaal</strong> voor taxi’s in Cochem. Wij zijn <strong>niet</strong> de officiële website van Taxco AG of een andere taxionderneming. Via de belknoppen belt u rechtstreeks de taxicentrale op 02671 8080. Wij bieden deze informatie als particulier aan zonder extra kosten voor de gebruiker.",
+    "unabhaengigkeitContent": "Deze website (cochem-taxi.de) is een <strong>onafhankelijk, gratis informatieportaal met vrijblijvende prijscalculator</strong> voor de regio Cochem-Zell. Wij zijn <strong>geen taxibedrijf</strong>, hebben geen banden met een specifieke taxionderneming en accepteren geen boekingen.",
     "tarifrechnerTitle": "2. Aansprakelijkheid voor de prijscalculator",
     "tarifrechnerContent": "De calculator biedt uitsluitend een globale indicatie. De berekende prijzen zijn <strong>vrijblijvende schattingen</strong>. <strong>Alleen de prijs op de geijkte taxameter in het voertuig is bindend.</strong> Wij aanvaarden geen aansprakelijkheid voor de juistheid van berekende afstanden of prijzen.",
     "inhalteTitle": "3. Aansprakelijkheid voor inhoud",

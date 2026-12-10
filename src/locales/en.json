@@ -4,20 +4,20 @@
     "description": "Your Taxi for Cochem & Mosel (Ernst, Poltersdorf). Airport Transfer & Eltz Castle. Know the price in advance? 🚖 Calculate fare now!"
   },
   "hero": {
-    "title": "Need a Taxi in Cochem?",
-    "subtitle": "Always reliable & there for you.",
-    "callButton": "CALL NOW",
-    "phoneNumber": "02671 8080",
-    "badge": "24/7 Available in Cochem",
-    "mainTitle": "Need a",
-    "mainTitleAccent": "Taxi in Cochem?",
-    "features": "Fast • Reliable • Affordable",
+    "title": "Calculate Taxi Fares in Cochem",
+    "subtitle": "Independent fare estimator based on the official taxi tariff schedule for the Cochem-Zell district.",
+    "callButton": "Calculate price",
+    "phoneNumber": "",
+    "badge": "Independent Taxi Fare Calculator · Cochem & Moselle",
+    "mainTitle": "Taxi Fare Guide for",
+    "mainTitleAccent": "Cochem & Moselle",
+    "features": "Non-binding estimates • Day & Night Tariff • Airport Routes",
     "trustIndicators": {
-      "available": "Call to check availability",
-      "drivers": "Local drivers",
-      "prices": "Transparent fares"
+      "available": "Official Cochem-Zell tariff basis",
+      "drivers": "Independent info portal",
+      "prices": "Free route estimator"
     },
-    "calculateButton": "Calculate price"
+    "calculateButton": "Calculate fare now"
   },
   "fareCalculator": {
     "title": "Calculate Fare",
@@ -117,19 +117,21 @@
     "content": "<p>Looking for a taxi outside of Cochem? No problem! We are your reliable partner for the entire region. Our taxi service picks you up quickly and punctually in neighboring villages, including <strong>Ediger-Eller</strong>, <strong>Ellenz-Poltersdorf</strong>, <strong>Klotten</strong>, <strong>Ernst</strong>, <strong>Valwig</strong> and <strong>Bruttig-Fankel</strong>.</p><p>Whether you need to get to Cochem train station, plan a trip to Eltz Castle, or need a transfer to Hahn/Frankfurt Airport – use our <strong>online price calculator</strong> to check your fare in advance. Transparency and fair prices are a matter of course for us, no matter where on the Moselle we pick you up.</p>"
   },
   "footer": {
-    "companyName": "Cochem Taxi",
-    "openingHoursTitle": "Opening Hours",
-    "openingHoursContent": "24 hours / 7 days\nAlso on Sundays and public holidays",
-    "copyright": "© {year} Cochem Taxi. All rights reserved.",
-    "tagline": "Your reliable partner for trips in, around and from Cochem. Whatever your destination, we are here for you.",
+    "companyName": "Cochem Taxi Calculator",
+    "openingHoursTitle": "Independent Info Portal",
+    "openingHoursContent": "Free, non-binding fare estimator.\nNot a taxi company and no ride bookings.",
+    "copyright": "© {year} cochem-taxi.de. All rights reserved.",
+    "tagline": "Independent information portal and non-binding taxi fare calculator for Cochem and the Moselle region.",
     "legalLink": "Imprint & Privacy",
-    "quickContact": "Order a taxi",
+    "quickContact": "Fare Calculator",
     "exploreTitle": "Transfers & tours",
     "pricesLink": "Taxi prices & tariff",
     "cookieSettings": "Privacy settings",
-    "callTaxi": "Call the taxi dispatch",
-    "phoneOnly": "Taxi bookings by phone only. No bookings by email.",
-    "rights": "All rights reserved"
+    "callTaxi": "Check route & tariff",
+    "phoneOnly": "This website does not accept taxi bookings or dispatch rides.",
+    "rights": "All rights reserved",
+    "impressumLink": "Imprint",
+    "datenschutzLink": "Privacy"
   },
   "legalPage": {
     "title": "Imprint & Privacy Policy",
@@ -137,12 +139,12 @@
     "angabenTitle": "Information pursuant to § 5 DDG",
     "betreiber": "<strong>Website Operator:</strong><br>Alexandru Kucsor<br>Bergstrasse 18<br>56812 Cochem<br>Germany",
     "kontaktTitle": "Contact the website operator",
-    "kontaktContent": "These contact details are only for website and privacy enquiries. Taxi bookings are not accepted here. To request a ride, please call the taxi dispatch on +49 2671 8080.<br><br>Phone: +49 0151 29616693<br>Email: Alexandru.Kucsor@gmail.com",
-    "verantwortlichTitle": "Editorially responsible",
+    "kontaktContent": "These contact details are strictly for website and privacy enquiries. This website does not accept taxi bookings or dispatch rides.<br><br>Phone: +49 151 29616693<br>Email: Alexandru.Kucsor@gmail.com",
+    "verantwortlichTitle": "Responsible for content pursuant to § 18 (2) MStV",
     "verantwortlichContent": "Alexandru Kucsor<br>Bergstrasse 18<br>56812 Cochem<br>Germany",
     "disclaimerTitle": "Disclaimer",
     "unabhaengigkeitTitle": "1. Important Notice on Independence",
-    "unabhaengigkeitContent": "This website (cochem-taxi.de) is an <strong>independent information portal</strong> for taxi services in Cochem. We are <strong>not</strong> the official website of the company \"Taxco AG\" or any other taxi company. All calls made via this site are forwarded directly to the official taxi control center (Tel: 02671 8080). We act as a private intermediary at no extra charge to the user.",
+    "unabhaengigkeitContent": "This website (cochem-taxi.de) is an <strong>independent, free information portal with a non-binding fare calculator</strong> for the Cochem-Zell region. We are <strong>not a taxi company</strong>, have no affiliation with any specific taxi operator, and do not broker or accept ride bookings.",
     "tarifrechnerTitle": "2. Liability for the Fare Calculator",
     "tarifrechnerContent": "The fare calculator integrated on this website is for rough guidance only. The calculated prices are <strong>non-binding estimates</strong> (approx. prices) based on average values. <strong>Legally binding is exclusively the fare displayed by the calibrated taximeter in the vehicle.</strong> We assume no liability for the accuracy of the calculated distances or prices.",
     "inhalteTitle": "3. Liability for Content",

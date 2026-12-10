@@ -1,6 +1,6 @@
 "use client";
 
-import { Phone, Calculator, Menu, Home, ChevronUp } from "lucide-react";
+import { Calculator, Menu, Home, ChevronUp, Info } from "lucide-react";
 import { trackEvent } from "@/lib/tracking";
 import { scrollBehavior } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -89,29 +89,30 @@ export function BottomNav({dict}: {dict:NavDictionary}) {
             <span className={labelClass(homeActive)}>{dict.home}</span>
           </Link>
 
-          {/* Calculator */}
+          {/* Tariff Info */}
+          <Link
+            href={`/${lang}/rechner`}
+            data-analytics-manual
+            onClick={() => trackEvent('navigation_click', {source: 'navigation', target: `/${lang}/rechner`})}
+            className={itemClass}
+          >
+            <Info className={iconClass(false)} />
+            <span className={labelClass(false)}>{dict.price}</span>
+          </Link>
+
+          {/* Calculator Button - Prominent */}
           <Link
             href={`/${lang}#rechner`}
             data-analytics-manual
             onClick={() => trackEvent('click_calculator', {source: 'navigation', target: `/${lang}#rechner`})}
             aria-current={rechnerActive ? 'true' : undefined}
-            className={itemClass}
-          >
-            <Calculator className={iconClass(rechnerActive)} />
-            <span className={labelClass(rechnerActive)}>{dict.price}</span>
-          </Link>
-
-          {/* Call Button - Prominent */}
-          <a
-            href="tel:+4926718080"
-
             className="flex flex-col items-center justify-center -mt-6 active:scale-95 transition-transform duration-200"
           >
             <div className="w-14 h-14 rounded-full bg-primary flex items-center justify-center shadow-lg shadow-primary/30 glow-gold animate-pulse-glow">
-              <Phone className="w-6 h-6 text-primary-foreground" />
+              <Calculator className="w-6 h-6 text-primary-foreground" />
             </div>
-            <span className="text-[10px] text-primary mt-1 font-medium">{dict.call}</span>
-          </a>
+            <span className="text-[10px] text-primary mt-1 font-medium">{dict.price}</span>
+          </Link>
 
           {/* Services */}
           <Link

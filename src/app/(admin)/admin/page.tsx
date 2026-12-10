@@ -1,5 +1,5 @@
 "use client";
-import { MeasurementCoverage, CountriesPanel, TargetsPanel, SessionsPanel } from "./journeys-panel";
+import { CalcToCallFunnel, MeasurementCoverage, CountriesPanel, TargetsPanel, SessionsPanel } from "./journeys-panel";
 import { ActivityLog } from "./activity-log";
 import { failureDetails } from "@/lib/calculation-diagnostics";
 import { RoutesPanel } from "./routes-panel";
@@ -37,7 +37,6 @@ import {
   Search,
   ShieldCheck,
   SlidersHorizontal,
-  Sparkles,
   TrendingUp,
   Users,
   AlertTriangle,
@@ -628,31 +627,7 @@ export default function Dashboard() {
             )}
             {tab === "overview" && (
               <>
-                <MeasurementCoverage report={stats.journeyReport} />
-                <section className="hero-insight">
-                  <div>
-                    <p className="eyebrow">
-                      <Sparkles size={14} /> DEMAND AT A GLANCE
-                    </p>
-                    <h2>
-                      Every click tells
-                      <br />
-                      <em>part of the journey.</em>
-                    </h2>
-                    <p>
-                      {stats.routeReport?.routes.find(r => ![r.origin, r.destination].some(x => x === "unknown" || x === "other") && r.calculations > 0)
-                        ? "Explore identified pickup–destination pairs in Routes & Destinations."
-                        : "Route insights will appear as new structured place selections are recorded. Historical categories remain unverified."}
-                    </p>
-                  </div>
-                  <div className="hero-number">
-                    <span>Successful estimates</span>
-                    <strong>
-                      {percent(stats.successes, stats.successes + stats.errors)}
-                    </strong>
-                    <small>Of completed calculation responses</small>
-                  </div>
-                </section>
+                <CalcToCallFunnel stats={stats} />
                 <div className="kpi-grid">
                   {[
                     {
@@ -674,10 +649,10 @@ export default function Dashboard() {
                       change: delta("calculations"),
                     },
                     {
-                      title: "Total interactions",
-                      n: stats.total - stats.views,
-                      Icon: Activity,
-                      change: "Events, not unique people",
+                      title: "Calls after calculation",
+                      n: stats.journeyReport?.coverage.linked_calls ?? 0,
+                      Icon: TrendingUp,
+                      change: `${percent(stats.journeyReport?.coverage.linked_calls ?? 0, stats.successes)} of successful estimates`,
                     },
                   ].map((k) => (
                     <article className="kpi" key={k.title}>
@@ -778,6 +753,11 @@ export default function Dashboard() {
                     note="Independent event counts, not a tracked conversion funnel."
                   >
                     {[
+                      [
+                        "Call clicks after estimate / successful estimates",
+                        stats.journeyReport?.coverage.linked_calls ?? 0,
+                        stats.successes,
+                      ],
                       [
                         "Calculation starts / views",
                         stats.calculations,
@@ -927,6 +907,7 @@ export default function Dashboard() {
             )}
             {tab === "quality" && (
               <>
+                <MeasurementCoverage report={stats.journeyReport} />
                 <ActivityLog errorsOnly events={stats.recent_errors ?? stats.recent.filter(e => e.name === "calculator_error")} totalErrors={stats.errors} />
                 <div className="kpi-grid">
                   <article className="kpi">

@@ -1223,3 +1223,39 @@
 .insights .timeline-failure {background:#41292b55;border:1px solid #724444;border-radius:10px;padding:12px;margin-top:12px;}.insights .timeline-content .linked-call {color:#85e2bf;}
 @media(max-width:700px){.insights .journey-panel{padding:18px 14px;}.insights .journey-metrics{grid-template-columns:repeat(2,minmax(0,1fr));}.insights .timeline-event{grid-template-columns:1fr;gap:10px;}.insights .country-cards,.insights .session-grid{grid-template-columns:1fr;}.insights .sidebar nav button{font-size:8px;}.insights .journey-heading .button{font-size:11px;}}
 @media(prefers-reduced-motion:reduce){.insights .country-card,.insights .session-card{transition:none;}.insights .country-card:hover,.insights .session-card:hover{transform:none;}}
+
+/* Calculation -> "Jetzt anrufen" conversion funnel & session filters */
+.insights .funnel-panel { border-color: #365063; background: linear-gradient(145deg, #132234 0%, #0f1a28 100%); }
+.insights .funnel-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.insights .funnel-rate { background: #0c1724; border: 1px solid #355a56; border-radius: 16px; padding: 16px 20px; min-width: 210px; text-align: right; }
+.insights .funnel-rate span { display: block; font-size: 12px; color: #9fc7bc; }
+.insights .funnel-rate strong { display: block; font-size: 38px; line-height: 1.1; color: #63d7b4; margin: 4px 0; }
+.insights .funnel-rate small { font-size: 12px; color: #a8b9cb; }
+.insights .funnel-bar { height: 8px; background: #223142; border-radius: 999px; overflow: hidden; margin: 18px 0 20px; }
+.insights .funnel-bar i { display: block; height: 100%; background: linear-gradient(90deg, #f4c66a 0%, #63d7b4 100%); border-radius: 999px; }
+.insights .funnel-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.insights .funnel-step { background: #0d1723; border: 1px solid #29384a; border-radius: 14px; padding: 14px 16px; display: grid; gap: 6px; }
+.insights .funnel-step.accent { border-color: #427a6c; background: #102429; }
+.insights .funnel-step span { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #b4c3d2; }
+.insights .funnel-step strong { font-size: 26px; color: #f3f7fc; }
+.insights .funnel-step.accent strong { color: #63d7b4; }
+.insights .funnel-step small { font-size: 11px; color: #8fa3b9; line-height: 1.5; }
+.insights .funnel-top-routes { margin-top: 18px; padding-top: 16px; border-top: 1px solid #263648; }
+.insights .funnel-route-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+.insights .funnel-route-chip { background: #0d1723; border: 1px solid #2a3a4b; border-radius: 12px; padding: 12px 14px; display: grid; gap: 4px; }
+.insights .funnel-route-chip strong { font-size: 13px; color: #eef5fc; }
+.insights .funnel-route-chip span { font-size: 12px; color: #63d7b4; }
+.insights .session-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+.insights .session-filters button { background: #0d1723; border: 1px solid #35475c; color: #d7e4f2; border-radius: 10px; padding: 8px 14px; font-size: 12px; cursor: pointer; min-height: 38px; }
+.insights .session-filters button.selected { background: #1b3636; border-color: #63d7b4; color: #9df0d6; font-weight: 600; }
+.insights .session-card.converted { border-color: #3f7c6b; }
+.insights .session-badge { font-size: 11px; padding: 3px 8px; border-radius: 999px; font-weight: 600; margin-left: auto; }
+.insights .session-badge.ok { background: #1c3d35; color: #7be3c3; border: 1px solid #357061; }
+.insights .session-badge.warn { background: #372d1b; color: #f4c66a; border: 1px solid #6b552c; }
+@media(max-width: 900px) {
+  .insights .funnel-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .insights .funnel-rate { text-align: left; width: 100%; }
+}
+@media(max-width: 550px) {
+  .insights .funnel-steps { grid-template-columns: 1fr; }
+}

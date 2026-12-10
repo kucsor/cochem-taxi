@@ -14,11 +14,11 @@ function Box({title: heading,note,children}:{title:string;note?:string;children:
 export function RoutesPanel({stats,from,to}:{stats:Insights;from:string;to:string}) {
   const report = stats.routeReport;
   const [query,setQuery] = useState("");
-  const [sort,setSort] = useState<"calculations"|"successes"|"call_clicks">("calculations");
+  const [sort,setSort] = useState<"calculations"|"successes"|"call_clicks"|"conversion">("calculations");
   const [period,setPeriod] = useState<"auto"|"day"|"week"|"month">("auto");
   const [includeIncomplete,setIncludeIncomplete] = useState(false);
   const routes = report?.routes || [];
-  const visible = routes.filter(r=>(includeIncomplete || complete(r)) && title(r).toLowerCase().includes(query.toLowerCase())).sort((a,b)=>b[sort]-a[sort]);
+  const visible = routes.filter(r=>(includeIncomplete || complete(r)) && title(r).toLowerCase().includes(query.toLowerCase())).sort((a,b)=>sort==="conversion"?((b.successes?b.call_clicks/b.successes:0)-(a.successes?a.call_clicks/a.successes:0))||(b.call_clicks-a.call_clicks):b[sort]-a[sort]);
   const tracked = routes.reduce((n,r)=>n+r.calculations,0);
   const identified = routes.filter(complete).reduce((n,r)=>n+r.calculations,0);
   const effectiveFrom = report?.first_available && report.first_available > from ? report.first_available : from;
@@ -62,14 +62,14 @@ export function RoutesPanel({stats,from,to}:{stats:Insights;from:string;to:strin
     </Box>
     <Box title="Most calculated routes" note="Expand a route for session coverage, call clicks, passenger groups and tariffs.">
       <div className="destination-tools"><label className="search-box"><input aria-label="Search routes" placeholder="Search pickup or destination…" value={query} onChange={e=>setQuery(e.target.value)}/></label>
-        <label className="sort-label">Rank by <select aria-label="Rank routes by" value={sort} onChange={e=>setSort(e.target.value as typeof sort)}><option value="calculations">Calculations</option><option value="successes">Successful estimates</option><option value="call_clicks">Call clicks after estimate</option></select></label>
+        <label className="sort-label">Rank by <select aria-label="Rank routes by" value={sort} onChange={e=>setSort(e.target.value as typeof sort)}><option value="calculations">Calculations</option><option value="successes">Successful estimates</option><option value="call_clicks">Call clicks after estimate</option><option value="conversion">Conversion rate (call / estimate)</option></select></label>
         <button className="secondary" onClick={exportRoutes} disabled={!visible.length}>Export routes CSV</button>
       </div>
       <p className="muted">“Cochem → Zell” means the recorded pickup category was Cochem and the destination category was Zell. Repeated calculations can come from the same person. These are expressions of interest, not confirmed journeys or bookings.</p>
       <p className="muted">{number(tracked-identified)} current calculations have an route with unidentified places and are hidden unless you enable the option below.</p>
       <label className="route-checkbox"><input type="checkbox" checked={includeIncomplete} onChange={e=>setIncludeIncomplete(e.target.checked)}/> Include routes with unidentified places</label>
       <div className="destination-list">{visible.map(r=><details className="destination-card route-detail" key={r.origin+'|'+r.destination}>
-        <summary><span><small>FROM → TO</small><strong>{title(r)}</strong><span>{complete(r)?'Identified places': 'Incomplete route — one or both places not identified'}</span></span><b>{number(r.calculations)}<small>calculations · details ↓</small></b></summary>
+        <summary><span><small>FROM → TO</small><strong>{title(r)}</strong><span>{complete(r)?'Identified places': 'Incomplete route — one or both places not identified'}</span></span><b>{number(r.calculations)}<small>calcule · {number(r.call_clicks)} apeluri ({r.successes ? `${Math.round((100 * r.call_clicks) / r.successes)}%` : "—"}) ↓</small></b></summary>
         <div className="destination-metrics">{[['Successful estimates',number(r.successes)],['Errors',number(r.errors)],['Avg. estimate',money(r.average_fare)],['Avg. distance',r.average_distance == null?'—':number(r.average_distance)+' km'],['Call clicks after estimate',number(r.call_clicks)],['Consented tab sessions',number(r.sessions)],['Sessions with call click',number(r.call_sessions)]].map(([k,v])=><div key={k}><span>{k}</span><strong>{v}</strong></div>)}</div>
         <p className="muted">First recorded: {r.first_day}. Last activity: {r.last_day}. Average price and distance include successful estimates only. Estimates are not revenue and cannot predict earnings from website visits.</p>
         <p className="muted">{r.consented_calculations == null ? 'Session counts are unavailable for ranges starting more than 89 days ago. Calculation and call-click totals remain available for two years.' : `${r.consented_calculations} of ${r.calculations} calculations carried consent for session measurement. A session is one consenting browser tab, not a unique person. Sessions with a call click may have calculated before this date range.`}</p>

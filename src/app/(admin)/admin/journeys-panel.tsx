@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { ResponsiveContainer, AreaChart, Area, Legend, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts";
-import { ArrowRight, ChevronDown, Clock, Download, Globe2, MousePointer2 } from "lucide-react";
+import { ArrowRight, Calculator, ChevronDown, Clock, Download, Globe2, MousePointer2, PhoneCall } from "lucide-react";
 import { analyticsPlaceLabel } from "@/lib/analytics-destinations";
 import { failureDetails } from "@/lib/calculation-diagnostics";
-import { csvCell, eventLabels, type JourneyReport, type SessionReport, type SessionRow, type JourneyEvent } from "@/lib/analytics-dashboard";
+import { csvCell, eventLabels, type Insights, type JourneyReport, type SessionReport, type SessionRow, type JourneyEvent } from "@/lib/analytics-dashboard";
 const regions = new Intl.DisplayNames(["en"], { type: "region" });
 export function countryName(code: string) { try { return code === "unknown" ? "Country not recorded" : regions.of(code) || code; } catch { return "Country not recorded"; } }
 const num = (n: number) => n.toLocaleString("en-GB");
@@ -14,6 +14,83 @@ function download(name: string, rows: unknown[][]) {
   const url = URL.createObjectURL(new Blob(["\uFEFF" + rows.map(r => r.map(csvCell).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" }));
   const a = document.createElement("a"); a.href = url; a.download = name; a.click(); URL.revokeObjectURL(url);
 }
+export function CalcToCallFunnel({ stats }: { stats: Insights }) {
+  const cov = stats.journeyReport?.coverage;
+  const linkedCalls = cov?.linked_calls ?? 0;
+  const sessionCalls = cov?.session_calls ?? 0;
+  const directCalls = Math.max(0, stats.calls - linkedCalls);
+  const convRate = stats.successes > 0 ? ((100 * linkedCalls) / stats.successes).toFixed(1) : "—";
+  const convPct = stats.successes > 0 ? Math.min(100, (100 * linkedCalls) / stats.successes) : 0;
+  const overallCallToCalc = stats.successes > 0 ? ((100 * stats.calls) / stats.successes).toFixed(1) : "—";
+  const topConverted = (stats.routeReport?.routes || [])
+    .filter((r) => ![r.origin, r.destination].some((x) => x === "unknown" || x === "other") && r.call_clicks > 0)
+    .sort((a, b) => b.call_clicks - a.call_clicks || b.successes - a.successes)
+    .slice(0, 4);
+
+  return (
+    <section className="journey-panel funnel-panel">
+      <div className="funnel-top">
+        <div>
+          <span className="eyebrow">CONVERSIE CALCULATOR → „JETZT ANRUFEN”</span>
+          <h2>Câți dintre cei care calculează apasă „Jetzt anrufen”</h2>
+          <p className="muted">
+            Corelare directă în aceeași sesiune (max. 30 min după un calcul reușit). Click-urile fără consimțământ de sesiune intră la „Direct / neasociat”.
+          </p>
+        </div>
+        <div className="funnel-rate">
+          <span>Rată Calcul → Apel</span>
+          <strong>{convRate === "—" ? "—" : `${convRate}%`}</strong>
+          <small>{num(linkedCalls)} apeluri din {num(stats.successes)} calcule reușite</small>
+        </div>
+      </div>
+
+      <div className="funnel-bar" role="progressbar" aria-valuenow={Math.round(convPct)} aria-valuemin={0} aria-valuemax={100}>
+        <i style={{ width: `${convPct}%` }} />
+      </div>
+
+      <div className="funnel-steps">
+        <div className="funnel-step">
+          <span><Calculator size={14} /> Calcule reușite</span>
+          <strong>{num(stats.successes)}</strong>
+          <small>din {num(stats.calculations)} porniri ({num(stats.errors)} erori)</small>
+        </div>
+        <div className="funnel-step accent">
+          <span><PhoneCall size={14} /> „Jetzt anrufen” după calcul</span>
+          <strong>{num(linkedCalls)}</strong>
+          <small>atribuit direct în aceeași sesiune</small>
+        </div>
+        <div className="funnel-step">
+          <span>„Jetzt anrufen” direct / fără asociere</span>
+          <strong>{num(directCalls)}</strong>
+          <small>total click-uri apel: {num(stats.calls)} (raport global {overallCallToCalc === "—" ? "—" : `${overallCallToCalc}%`})</small>
+        </div>
+        <div className="funnel-step">
+          <span>Click-uri apel cu sesiune activă</span>
+          <strong>{num(sessionCalls)} <small>/ {num(stats.calls)}</small></strong>
+          <small>doar acestea pot fi legate automat de calcul</small>
+        </div>
+      </div>
+
+      {topConverted.length > 0 && (
+        <div className="funnel-top-routes">
+          <span className="eyebrow">TOP RUTE CARE DUC LA „JETZT ANRUFEN”</span>
+          <div className="funnel-route-chips">
+            {topConverted.map((r) => {
+              const rate = r.successes > 0 ? Math.round((100 * r.call_clicks) / r.successes) : 0;
+              return (
+                <div key={`${r.origin}|${r.destination}`} className="funnel-route-chip">
+                  <strong>{analyticsPlaceLabel(r.origin)} → {analyticsPlaceLabel(r.destination)}</strong>
+                  <span>{num(r.call_clicks)} apeluri / {num(r.successes)} calcule ({rate}%)</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
 export function MeasurementCoverage({ report }: { report?: JourneyReport }) {
   if (!report) return <section className="journey-panel"><h2>Detailed measurement unavailable</h2><p>The statistics service has not returned the new report. Existing totals remain available.</p></section>;
   const c = report.coverage;
@@ -68,6 +145,7 @@ function TimelineEvent({ event:e, previous }: { event: JourneyEvent; previous?: 
 }
 export function SessionsPanel({ from,to,language,device,environment,refresh,countries }: { from:string;to:string;language:string;device:string;environment:string;refresh:string;countries:JourneyReport["countries"] }) {
   const [country,setCountry]=useState("");
+  const [mode,setMode]=useState<"all"|"calculated"|"converted">("all");
   const [offset,setOffset]=useState(0);
   const [selected,setSelected]=useState<SessionRow|null>(null);
   const [eventOffset,setEventOffset]=useState(0);
@@ -93,6 +171,6 @@ export function SessionsPanel({ from,to,language,device,environment,refresh,coun
     <p className="muted">Detailed events are retained for 90 days{report?` (available from ${report.retained_from})`:''}. Dates, page-language, device and country filters apply to both the list and timeline. A filtered or historical session may be incomplete.</p>
     <label className="journey-filter">Connection country<select aria-label="Session country" value={country} onChange={e=>setCountry(e.target.value)}><option value="">All recorded countries</option>{countries.map(r=><option key={r.country} value={r.country}>{countryName(r.country)}</option>)}</select></label>
     {error&&<p role="alert" className="error-banner">{error}</p>}{loading&&<p role="status" className="empty">Loading sessions…</p>}
-    {report&&<><p className="muted">{num(report.total)} matching sessions · newest activity first</p><div className="session-grid">{report.sessions.map(r=><button className={`session-card ${selected?.visit===r.visit?'selected':''}`} key={r.visit} aria-pressed={selected?.visit===r.visit} onClick={()=>{setSelected(r);setEventOffset(0);}}><div className="journey-heading"><strong>Session {r.visit.slice(0,8)}</strong><ChevronDown size={16}/></div><span>{time(r.first_at)}</span><span>{r.countries.map(countryName).join(', ')} · {r.devices.join(', ')} · {r.languages.map(s=>s.toUpperCase()).join(', ')}</span><div className="session-numbers"><b>{r.views}<small>views</small></b><b>{r.calculations}<small>calculations</small></b><b>{r.calls}<small>call clicks</small></b></div><span>{r.linked_calls} calls after estimate · {r.errors} errors</span><span>{r.timing_samples?`${duration(r.visible_ms)} visible · ${duration(r.active_ms)} active`:'Timing not recorded'}</span><small>{duration(r.span_seconds*1000)} between first and last recorded events{!r.recorded_start?' · start not recorded':''}</small></button>)}</div>{!report.sessions.length&&<p className="empty">No consented sessions match these filters. Anonymous views still appear in aggregate reports.</p>}<div className="journey-pagination"><button disabled={offset===0} onClick={()=>setOffset(Math.max(0,offset-50))}>Previous 50</button><span>{report.total?offset+1:0}–{Math.min(offset+50,report.total)} of {num(report.total)}</span><button disabled={offset+50>=report.total} onClick={()=>setOffset(offset+50)}>Next 50</button></div></>}
+    {report&&(()=>{const calcCount=report.sessions.filter(s=>s.calculations>0).length;const convCount=report.sessions.filter(s=>s.linked_calls>0).length;const shown=report.sessions.filter(s=>mode==="all"?true:mode==="calculated"?s.calculations>0:s.linked_calls>0);return <><div className="session-filters" role="group" aria-label="Filter sessions by calculator conversion"><button type="button" className={mode==="all"?"selected":""} onClick={()=>setMode("all")}>Toate ({report.sessions.length})</button><button type="button" className={mode==="calculated"?"selected":""} onClick={()=>setMode("calculated")}>Cu calcul ({calcCount})</button><button type="button" className={mode==="converted"?"selected":""} onClick={()=>setMode("converted")}>Calcul → „Jetzt anrufen” ({convCount})</button></div><p className="muted">{num(report.total)} matching sessions · newest activity first</p><div className="session-grid">{shown.map(r=><button className={`session-card ${selected?.visit===r.visit?'selected':''} ${r.linked_calls>0?'converted':''}`} key={r.visit} aria-pressed={selected?.visit===r.visit} onClick={()=>{setSelected(r);setEventOffset(0);}}><div className="journey-heading"><strong>Session {r.visit.slice(0,8)}</strong>{r.linked_calls>0?<span className="session-badge ok">Calcul → Apel ({r.linked_calls})</span>:r.calculations>0?<span className="session-badge warn">Doar calcul</span>:null}<ChevronDown size={16}/></div><span>{time(r.first_at)}</span><span>{r.countries.map(countryName).join(', ')} · {r.devices.join(', ')} · {r.languages.map(s=>s.toUpperCase()).join(', ')}</span><div className="session-numbers"><b>{r.views}<small>views</small></b><b>{r.calculations}<small>calculations</small></b><b>{r.calls}<small>call clicks</small></b></div><span>{r.linked_calls} calls after estimate · {r.errors} errors</span><span>{r.timing_samples?`${duration(r.visible_ms)} visible · ${duration(r.active_ms)} active`:'Timing not recorded'}</span><small>{duration(r.span_seconds*1000)} between first and last recorded events{!r.recorded_start?' · start not recorded':''}</small></button>)}</div>{!shown.length&&<p className="empty">No consented sessions match these filters. Anonymous views still appear in aggregate reports.</p>}<div className="journey-pagination"><button disabled={offset===0} onClick={()=>setOffset(Math.max(0,offset-50))}>Previous 50</button><span>{report.total?offset+1:0}–{Math.min(offset+50,report.total)} of {num(report.total)}</span><button disabled={offset+50>=report.total} onClick={()=>setOffset(offset+50)}>Next 50</button></div></>;})()}
   </section>{selected&&<section className="journey-panel"><div className="journey-heading"><div><span className="eyebrow">CHRONOLOGICAL ACTIVITY · BERLIN TIME</span><h2>Session {selected.visit.slice(0,8)}</h2></div><button className="button" disabled={!detail} onClick={()=>download(`session-${selected.visit.slice(0,8)}-page-${eventOffset/200+1}.csv`,[["Time","Action","Page","Country","Placement","Target","Origin","Destination","Outcome","Calculation reference","Call delay seconds","Visible ms","Active ms"],...(detail?.events||[]).map(e=>[e.created_at,eventLabels[e.name]||e.name,e.path,e.country,e.source,e.target,analyticsPlaceLabel(e.origin||'unknown'),analyticsPlaceLabel(e.destination||'unknown'),e.outcome,e.calculation_id,e.call_delay_seconds,e.visible_ms,e.active_ms])])}><Download size={16}/> Export this page</button></div><p className="muted">Visible time is sampled while the page is in the foreground. Active time is the portion within 60 seconds of an interaction. Neither is a precise attention measurement. Session span includes gaps and background time.</p>{detailError&&<p role="alert" className="error-banner">{detailError}</p>}{!detail&&!detailError&&<p role="status">Loading timeline…</p>}{detail&&<><p className="muted">{num(detail.events_total)} recorded events · same calculation reference connects attempt, result and eligible call click. Simultaneous events may arrive in a different order.</p><ol className="session-timeline">{detail.events.map((e,i)=><TimelineEvent key={e.id} event={e} previous={detail.events[i-1]}/>)}</ol><div className="journey-pagination"><button disabled={eventOffset===0} onClick={()=>setEventOffset(Math.max(0,eventOffset-200))}>Previous 200</button><span>{detail.events_total?eventOffset+1:0}–{Math.min(eventOffset+200,detail.events_total)} of {num(detail.events_total)}</span><button disabled={eventOffset+200>=detail.events_total} onClick={()=>setEventOffset(eventOffset+200)}>Next 200</button></div></>}</section>}</>;
 }
